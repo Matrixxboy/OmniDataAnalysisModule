@@ -29,8 +29,9 @@
 | 10 | Error Handling | try/except, Custom Exceptions | 1 |
 | 11 | Advanced Python | Comprehensions, Regex, Async | 3 |
 | 12 | Mini Projects | Job Portal, Finance, Quiz | 3 |
+| 13 | Data Analysis with Pandas | Series/DFs, I/O, Indexing, Cleaning, GroupBy, Merging, Time Series, Performance | 8 |
 
-**Total: 22 Jupyter Notebooks**
+**Total: 30 Jupyter Notebooks**
 
 ---
 
@@ -47,7 +48,7 @@ code .
 ---
 
 ## 🎨 Design Theme
-Purple Pastel — consistent across all 22 notebooks.
+Purple Pastel — consistent across all 30 notebooks.
 
 ---
 
