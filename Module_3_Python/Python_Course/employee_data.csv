@@ -1,0 +1,13 @@
+Employee_ID,Full_Name,Email,Department,Location,Joining_Date,Manager_Name,Monthly_Budget
+E101,Rahul Sharma,rahul.sharma@gmail.com,Sales,Surat,12-01-2023 00:00,Jay XYZ,150000
+E105,Karan Mehta,karan.mehta@gmail.com,Sales,Vadodara,05-02-2024 00:00,Jay XYZ,150000
+E102,Priya Patel,priya.patel@gmail.com,HR,Mumbai,15-03-2022 00:00,Kavita Shah,90000
+E103,Amit Shah,amit.shah@gmail.com,IT,Ahmedabad,20-06-2023 00:00,Suresh Patel,200000
+E106,Riya Joshi,riya.joshi@gmail.com,IT,Mumbai,18-11-2022 00:00,Suresh Patel,200000
+E104,Neha Desai,neha.desai@gmail.com,Finance,Surat,10-08-2021 00:00,Nitin Mehta,120000
+E107,Arjun Patel,arjun.patel@gmail.com,HR,Surat,25-04-2023 00:00,Kavita Shah,90000
+E108,Sneha Shah,sneha.shah@gmail.com,Finance,Ahmedabad,09-09-2022 00:00,Nitin Mehta,120000
+E109,Rahul Sharma,rahul.sharma@gmail.com,Sales,Surat,12-01-2023 00:00,Jay XYZ,150000
+E110,Mehul Trivedi,mehul.trivedi@gmail.com,IT,Rajkot,14-07-2024 00:00,Suresh Patel,200000
+E111,Pooja Mehta,pooja.mehta@gmail.com,HR,Vadodara,22-05-2023 00:00,Kavita Shah,90000
+E112,Dev Patel,dev.patel@gmail.com,Finance,Surat,17-12-2021 00:00,Nitin Mehta,120000

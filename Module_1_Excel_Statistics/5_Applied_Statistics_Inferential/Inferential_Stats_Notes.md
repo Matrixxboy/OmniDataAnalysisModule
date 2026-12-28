@@ -1,113 +1,293 @@
 # Inferential Statistics — Notes & Excel Formulas
 
-## Core Concepts
+## What Is Inferential Statistics?
 
-### Hypothesis Testing Framework
-1. **State hypotheses:**
-   - H₀ (Null): No effect / no difference (default assumption)
-   - H₁ (Alternative): There IS an effect / difference
-2. **Choose significance level:** α = 0.05 (most common)
-3. **Calculate test statistic** (Z, t, F)
-4. **Find p-value**
-5. **Decision:** If p < α → Reject H₀
+Inferential statistics uses a **sample** to make conclusions about a larger **population**.
 
-### Type I & Type II Errors
-| | H₀ True | H₀ False |
-|--|---------|---------|
-| **Reject H₀** | Type I Error (False Positive) | ✅ Correct |
-| **Fail to Reject** | ✅ Correct | Type II Error (False Negative) |
+For example:
+
+- **Sample:** Delivery times from 50 recent orders
+- **Population:** Delivery times for all orders
+- **Question:** Is the average delivery time significantly different from 3 days?
+
+The goal is to determine whether an observed result is likely caused by:
+
+1. A real pattern in the population, or
+2. Random variation in the sample
+
+---
+
+## Hypothesis Testing Framework
+
+Hypothesis testing provides a structured way to make a decision using data.
+
+### 1. State the hypotheses
+
+**H₀ — Null Hypothesis**
+
+The null hypothesis represents the default assumption.
+
+Examples:
+
+- The average delivery time is 3 days.
+- The average spending of two customer groups is equal.
+- The average sales are equal across all regions.
+
+**H₁ — Alternative Hypothesis**
+
+The alternative hypothesis represents what we want to investigate.
+
+Examples:
+
+- The average delivery time is not 3 days.
+- The two customer groups have different average spending.
+- At least one region has a different average sales value.
+
+### 2. Choose a significance level
+
+The significance level, **α**, is the maximum probability of rejecting a true null hypothesis.
+
+Most business analyses use:
+
+```text
+α = 0.05
+```
+
+This means there is a 5% risk of concluding that a difference exists when it does not.
+
+### 3. Calculate a test statistic
+
+The test statistic measures how far the observed result is from the expected result under H₀.
+
+Common test statistics are:
+
+- **Z:** For Z-tests
+- **t:** For T-tests
+- **F:** For ANOVA
+
+### 4. Calculate the p-value
+
+The p-value is the probability of observing a result at least as extreme as the current result, assuming H₀ is true.
+
+A small p-value means the observed result is unlikely under H₀.
+
+### 5. Make a decision
+
+```text
+If p-value < α, reject H₀
+If p-value ≥ α, fail to reject H₀
+```
+
+“Fail to reject H₀” does **not** prove that H₀ is true. It means the available evidence is not strong enough to reject it.
+
+---
+
+## Type I and Type II Errors
+
+| Decision | H₀ Is True | H₀ Is False |
+|---|---|---|
+| Reject H₀ | Type I error — false positive | Correct decision |
+| Fail to reject H₀ | Correct decision | Type II error — false negative |
+
+### Type I Error
+
+We conclude that a difference exists when it does not.
+
+Example: A campaign is considered effective, but its increase in sales happened only by chance.
+
+### Type II Error
+
+We conclude that no difference exists when a real difference exists.
+
+Example: A useful campaign is considered ineffective because the sample was too small.
 
 ---
 
 ## Z-scores
 
-### Formula
+A Z-score shows how many standard deviations an observation is from the mean.
+
 ```excel
-=STANDARDIZE(x, mean, std_dev)
-' or manually:
-=(A2 - AVERAGE(A:A)) / STDEV(A:A)
+=STANDARDIZE(x, mean, standard_deviation)
 ```
 
-### Find p-value from Z-score (two-tailed)
+Manual calculation:
+
 ```excel
-=2 * (1 - NORM.S.DIST(ABS(z_score), TRUE))
+=(A2 - AVERAGE(A:A)) / STDEV.S(A:A)
+```
+
+A Z-score of:
+
+- `0` is equal to the mean
+- `2` is two standard deviations above the mean
+- `-2` is two standard deviations below the mean
+
+### Find a two-tailed p-value from a Z-score
+
+```excel
+=2*(1-NORM.S.DIST(ABS(z_score),TRUE))
 ```
 
 ### Example
-- Sales target = ₹50,000; Actual mean = ₹53,000; Std Dev = ₹8,000; n = 40
-- Z = (53000 - 50000) / (8000/√40) = 2.37
-- p-value = 0.018 → Reject H₀ → Significant difference
+
+A company expects average monthly sales of ₹50,000.
+
+The sample has:
+
+- Sample mean: ₹53,000
+- Standard deviation: ₹8,000
+- Sample size: 40
+
+Calculate the Z-statistic:
+
+```text
+Z = (53,000 - 50,000) / (8,000 / √40)
+Z = 2.37
+```
+
+The two-tailed p-value is approximately `0.018`.
+
+Because `0.018 < 0.05`, reject H₀.
+
+**Business conclusion:** The sample provides strong evidence that average sales are significantly different from ₹50,000.
 
 ---
 
 ## T-tests
 
-### When to use T-test vs Z-test
+Use a T-test when the population standard deviation is unknown and you estimate it from a sample.
+
+A T-test is especially useful for small samples, but it can also be used with larger samples.
+
+### T-test vs Z-test
+
 | | T-test | Z-test |
-|--|--------|--------|
-| Sample size | Small (n < 30) | Large (n ≥ 30) |
-| Population std dev | Unknown | Known |
+|---|---|---|
+| Population standard deviation | Unknown | Known |
+| Sample size | Any appropriate sample size | Usually used with larger samples |
+| Distribution | Student’s t-distribution | Standard normal distribution |
+
+The rule “T-test for n < 30” is a useful shortcut, but the real issue is whether the population standard deviation is known and whether the test assumptions are satisfied.
 
 ### Excel T.TEST Function
-```excel
-=T.TEST(array1, array2, tails, type)
-```
-- tails: 1 (one-tailed) or 2 (two-tailed)
-- type: 1=paired, 2=two-sample equal variance, 3=two-sample unequal variance
 
-### One-Sample T-test (compare to a known value)
 ```excel
-' Manual approach:
-t = (sample_mean - hypothesised_mean) / (std_dev / SQRT(n))
-p = T.DIST.2T(ABS(t), n-1)
+=T.TEST(array1,array2,tails,type)
 ```
 
-### Two-Sample T-test (ToolPak)
-**Data → Data Analysis → t-Test: Two-Sample Assuming Unequal Variances**
-- Input: Group 1 range, Group 2 range
-- Hypothesised Mean Difference: 0
-- Alpha: 0.05
+Arguments:
+
+- `tails = 1`: One-tailed test
+- `tails = 2`: Two-tailed test
+- `type = 1`: Paired samples
+- `type = 2`: Independent samples with equal variances
+- `type = 3`: Independent samples with unequal variances
+
+### One-sample T-test
+
+Use this when comparing a sample mean with a known target.
+
+```text
+t = (sample_mean - hypothesized_mean) / (sample_standard_deviation / √n)
+```
+
+Excel:
+
+```excel
+=T.DIST.2T(ABS(t),n-1)
+```
+
+### Two-sample T-test using Data Analysis ToolPak
+
+1. Go to **Data → Data Analysis**
+2. Select **t-Test: Two-Sample Assuming Unequal Variances**
+3. Enter the two data ranges
+4. Set the hypothesized mean difference to `0`
+5. Set alpha to `0.05`
+6. Review the p-value
+
+Use unequal variances unless you have evidence that the two population variances are equal.
 
 ---
 
-## ANOVA (Analysis of Variance)
+## ANOVA — Analysis of Variance
 
-### Use case
-Compare means of **3 or more groups** (e.g. sales across 4 regions)
+ANOVA compares the means of **three or more groups**.
 
-### Via ToolPak (One-Way ANOVA)
-**Data → Data Analysis → ANOVA: Single Factor**
-- Input Range: all groups in adjacent columns
-- Alpha: 0.05
+Example:
 
-### Interpreting ANOVA Output
-| Value | Meaning |
-|-------|---------|
-| F statistic | Ratio of between-group variance to within-group variance |
-| P-value | If < 0.05, at least one group mean is different |
-| F critical | Compare to F — if F > F-crit, reject H₀ |
+- Region 1 average sales
+- Region 2 average sales
+- Region 3 average sales
+- Region 4 average sales
 
-**Note:** ANOVA only tells you THAT groups differ, not WHICH ones. Use post-hoc tests (Tukey) for that.
+### Hypotheses
+
+**H₀:** All group means are equal.
+
+**H₁:** At least one group mean is different.
+
+### Run One-Way ANOVA
+
+1. Go to **Data → Data Analysis**
+2. Select **ANOVA: Single Factor**
+3. Enter all groups in adjacent columns
+4. Set alpha to `0.05`
+5. Review the output
+
+### Interpreting ANOVA output
+
+| Output | Meaning |
+|---|---|
+| F statistic | Ratio of variation between groups to variation within groups |
+| P-value | Probability of obtaining the observed F statistic when H₀ is true |
+| F critical | Critical value used for the rejection decision |
+
+If `p-value < 0.05`, reject H₀.
+
+This means at least one group mean differs, but ANOVA does **not** identify which group is different.
+
+To identify the differing groups, perform a suitable post-hoc test such as Tukey’s HSD.
 
 ---
 
-## Business Hypothesis Examples
+## Business Examples
 
 ### Example 1 — T-test
-- H₀: Average order value in Mumbai = Average order value in Delhi
-- H₁: They are different
-- Run two-sample T-test → if p < 0.05, pricing strategy should differ by city
+
+**Question:** Do customers in Mumbai and Delhi have different average order values?
+
+- H₀: The average order values are equal.
+- H₁: The average order values are different.
+- Test: Two-sample T-test
+- Decision: If `p < 0.05`, reject H₀.
+
+**Business conclusion:** There is evidence that the cities have different average order values. Pricing or promotion strategies may need to be evaluated separately.
 
 ### Example 2 — ANOVA
-- H₀: Customer satisfaction is equal across all 4 product categories
-- H₁: At least one category has different satisfaction
-- Run One-Way ANOVA → identify which category needs improvement
+
+**Question:** Does customer satisfaction differ across four product categories?
+
+- H₀: All four category means are equal.
+- H₁: At least one category mean is different.
+- Test: One-Way ANOVA
+- Decision: If `p < 0.05`, reject H₀.
+
+**Business conclusion:** Satisfaction differs somewhere among the categories. A post-hoc test is needed to identify which categories differ.
 
 ---
 
-## 🧪 Practice Exercises
-1. Compute Z-scores for a dataset; flag values > 2 or < -2 as outliers
-2. One-sample T-test: Is avg delivery time significantly different from 3 days?
-3. Two-sample T-test: Do male and female customers spend the same?
-4. ANOVA: Do 4 sales teams have the same avg monthly revenue?
-5. For each test: state H₀, H₁, result, and business recommendation
+## Practice Exercises
+
+1. Calculate Z-scores for a dataset and identify values with `|Z| > 2`.
+2. Use a one-sample T-test to determine whether average delivery time differs from 3 days.
+3. Use a two-sample T-test to determine whether male and female customers have the same average spending.
+4. Use ANOVA to determine whether four sales teams have the same average monthly revenue.
+5. For every test, record:
+   - H₀
+   - H₁
+   - Test used
+   - p-value
+   - Decision
+   - Business recommendation

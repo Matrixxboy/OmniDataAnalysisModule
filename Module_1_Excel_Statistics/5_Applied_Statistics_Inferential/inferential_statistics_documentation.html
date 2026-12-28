@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A visual guide to inferential statistics, hypothesis testing, Z-tests, T-tests, ANOVA, p-values, and Excel formulas.">
+  <title>Inferential Statistics — Excel Reference Guide</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --soft: #64748b;
+      --line: #dbe3ee;
+      --surface: #ffffff;
+      --wash: #f8fafc;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: #eef3f8;
+      line-height: 1.65;
+    }
+
+    a { color: var(--blue); }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 34px 22px 70px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 58px 48px 50px;
+      border-radius: 22px;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.25), transparent 24%),
+        linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -75px;
+      bottom: -120px;
+      width: 260px;
+      height: 260px;
+      border: 36px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 55px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0;
+      color: #dbeafe;
+      font-size: 18px;
+    }
+
+    .toc {
+      margin: 26px 0 48px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .toc h2 {
+      margin: 0 0 14px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 18px;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #334155;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .toc a:hover {
+      background: var(--wash);
+      color: var(--blue);
+    }
+
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--wash);
+      color: var(--soft);
+      font-size: 12px;
+    }
+
+    .section {
+      margin: 0 0 54px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      margin-top: 5px;
+      color: var(--soft);
+      font-size: 15px;
+    }
+
+    h3 {
+      margin: 28px 0 10px;
+      font-size: 20px;
+      color: #111827;
+    }
+
+    h4 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+      color: #334155;
+    }
+
+    p { margin: 0 0 16px; }
+
+    .lead {
+      color: #334155;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .muted { color: var(--muted); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-top-width: 3px;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .card.blue { border-top-color: var(--blue); }
+    .card.green { border-top-color: var(--green); }
+    .card.amber { border-top-color: var(--amber); }
+    .card.purple { border-top-color: var(--purple); }
+    .card.red { border-top-color: var(--red); }
+    .card.teal { border-top-color: var(--teal); }
+
+    .card-label {
+      margin-bottom: 7px;
+      color: var(--soft);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      margin-bottom: 7px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .callout {
+      margin: 22px 0;
+      padding: 18px 20px;
+      border-left: 4px solid;
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+    }
+
+    .callout.blue { border-color: var(--blue); background: #eff6ff; color: #1e3a8a; }
+    .callout.green { border-color: var(--green); background: #f0fdf4; color: #14532d; }
+    .callout.amber { border-color: var(--amber); background: #fffbeb; color: #78350f; }
+    .callout.purple { border-color: var(--purple); background: #f5f3ff; color: #4c1d95; }
+
+    .formula {
+      margin: 22px 0;
+      padding: 22px;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #f8fafc;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+    }
+
+    .formula-title {
+      margin-bottom: 12px;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .formula code {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      color: #e0f2fe;
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .formula-note {
+      margin-top: 13px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .table-wrap {
+      margin: 22px 0;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--wash);
+      color: #475569;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #fbfdff; }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      margin: 12px 0;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: var(--wash);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .step-text {
+      padding-top: 3px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .decision {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .decision-box {
+      padding: 18px;
+      border-radius: 12px;
+    }
+
+    .decision-box.reject {
+      border: 1px solid #fecaca;
+      background: var(--red-soft);
+    }
+
+    .decision-box.keep {
+      border: 1px solid #bbf7d0;
+      background: var(--green-soft);
+    }
+
+    .decision-box strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 15px;
+    }
+
+    .decision-box p {
+      margin: 0;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag.green { background: var(--green-soft); color: #166534; }
+    .tag.amber { background: var(--amber-soft); color: #92400e; }
+    .tag.purple { background: var(--purple-soft); color: #5b21b6; }
+
+    .result {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .result-item {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--wash);
+    }
+
+    .result-label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--soft);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .result-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .footer {
+      padding: 24px 10px 0;
+      color: var(--soft);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 16px 12px 48px; }
+      .hero { padding: 38px 26px 34px; }
+      .hero p { font-size: 16px; }
+      .toc, .section { padding: 22px; }
+      .toc-grid, .decision { grid-template-columns: 1fr; }
+      .section-head { gap: 12px; }
+      .section-num { width: 38px; height: 38px; }
+      .result { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="badge">Inferential Statistics · Excel</div>
+      <h1>Make Decisions from Sample Data</h1>
+      <p>A visual reference for hypothesis testing, p-values, Z-tests, T-tests, ANOVA, and the Excel workflow used to turn evidence into a business conclusion.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <div class="toc-grid">
+        <a href="#hypothesis-testing"><span class="toc-num">1</span> Hypothesis Testing Framework</a>
+        <a href="#p-values-errors"><span class="toc-num">2</span> P-values & Decision Errors</a>
+        <a href="#z-test"><span class="toc-num">3</span> Z-test & Z-scores</a>
+        <a href="#t-tests"><span class="toc-num">4</span> T-tests</a>
+        <a href="#anova"><span class="toc-num">5</span> ANOVA</a>
+        <a href="#excel-workflow"><span class="toc-num">6</span> Excel Workflow & Practice</a>
+      </div>
+    </nav>
+
+    <section class="section" id="hypothesis-testing">
+      <div class="section-head">
+        <div class="section-num">1</div>
+        <div>
+          <h2>Hypothesis Testing Framework</h2>
+          <div class="section-subtitle">Use sample evidence to evaluate a claim about a population</div>
+        </div>
+      </div>
+
+      <p class="lead">Inferential statistics uses a <strong>sample</strong> to make a conclusion about a larger <strong>population</strong>. The sample is not the final answer; it is evidence that helps us decide whether an observed effect is likely real or could happen by random variation.</p>
+
+      <div class="card-grid">
+        <div class="card blue">
+          <div class="card-label">Population</div>
+          <div class="card-title">The complete group</div>
+          <p>All orders, all students, all customers, or every item that belongs to the question.</p>
+        </div>
+        <div class="card green">
+          <div class="card-label">Sample</div>
+          <div class="card-title">A selected subset</div>
+          <p>The observed rows used to estimate population values and test a claim.</p>
+        </div>
+        <div class="card purple">
+          <div class="card-label">Inference</div>
+          <div class="card-title">Evidence-based conclusion</div>
+          <p>A statement about the population that includes uncertainty, not a proof with zero risk.</p>
+        </div>
+      </div>
+
+      <h3>The five-step process</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Write H₀ and H₁.</strong> H₀ is the default claim: no difference or no effect. H₁ is the claim you want evidence to support.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Choose α and the test.</strong> A common α is 0.05. Select Z, one-sample T, paired T, two-sample T, or ANOVA based on the question and data.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Calculate the test statistic.</strong> The statistic shows how far the sample result is from the value expected under H₀.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>Find the p-value or critical value.</strong> Excel can calculate the p-value directly or you can compare the statistic with a critical value.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text"><strong>Decide and explain in plain language.</strong> State whether H₀ is rejected and connect the result to the original business question.</div>
+      </div>
+
+      <div class="callout blue">
+        <strong>Example:</strong> A phone company claims its battery lasts 20 hours. A sample of 10 phones is tested. H₀ is μ = 20 hours; H₁ is μ ≠ 20 hours. Because the population standard deviation is unknown and the sample is small, the workbook uses a one-sample T-test.
+      </div>
+    </section>
+
+    <section class="section" id="p-values-errors">
+      <div class="section-head">
+        <div class="section-num">2</div>
+        <div>
+          <h2>P-values & Decision Errors</h2>
+          <div class="section-subtitle">Interpret significance without claiming certainty</div>
+        </div>
+      </div>
+
+      <h3>What a p-value means</h3>
+      <p>A p-value is the probability of obtaining a result at least as extreme as the observed result <strong>if H₀ is true</strong>. A small p-value means the observed result is uncommon under the null assumption.</p>
+
+      <div class="decision">
+        <div class="decision-box reject">
+          <strong>p-value &lt; α</strong>
+          <p>Reject H₀. The sample provides statistically significant evidence against the null claim.</p>
+        </div>
+        <div class="decision-box keep">
+          <strong>p-value ≥ α</strong>
+          <p>Fail to reject H₀. The evidence is not strong enough to reject the null claim.</p>
+        </div>
+      </div>
+
+      <div class="callout amber">
+        <strong>Important:</strong> “Fail to reject H₀” does not prove that H₀ is true. It means the available evidence is insufficient at the selected significance level.
+      </div>
+
+      <h3>Type I and Type II errors</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Decision</th>
+              <th>H₀ is true</th>
+              <th>H₀ is false</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Reject H₀</strong></td>
+              <td>Type I error — false positive</td>
+              <td>Correct decision</td>
+            </tr>
+            <tr>
+              <td><strong>Fail to reject H₀</strong></td>
+              <td>Correct decision</td>
+              <td>Type II error — false negative</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid">
+        <div class="card red">
+          <div class="card-label">Type I error</div>
+          <div class="card-title">False positive</div>
+          <p>Conclude that an effect exists when it does not. The significance level α controls this risk.</p>
+        </div>
+        <div class="card amber">
+          <div class="card-label">Type II error</div>
+          <div class="card-title">False negative</div>
+          <p>Conclude that no effect exists when a real effect does exist. Larger samples can reduce this risk.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="z-test">
+      <div class="section-head">
+        <div class="section-num">3</div>
+        <div>
+          <h2>Z-test & Z-scores</h2>
+          <div class="section-subtitle">Use the normal distribution when population σ is known</div>
+        </div>
+      </div>
+
+      <p>A Z-score measures how many standard deviations an observation is from the mean. A Z-test uses the same idea to evaluate a sample mean against a claimed population mean.</p>
+
+      <div class="formula">
+        <div class="formula-title">Z-score for one observation</div>
+        <code>Z = (x − μ) / σ</code>
+        <div class="formula-note">Excel: <code>=STANDARDIZE(x, mean, standard_deviation)</code></div>
+      </div>
+
+      <div class="formula">
+        <div class="formula-title">One-sample Z-test statistic</div>
+        <code>Z = (x̄ − μ₀) / (σ / √n)</code>
+        <div class="formula-note">Use this test when the population standard deviation σ is known and the sample mean is being compared with a target.</div>
+      </div>
+
+      <h3>Worked example from the workbook</h3>
+      <p>The <strong>Z Test</strong> sheet checks whether the average “After” score is different from a claimed mean of 70. Population σ is known to be 8.</p>
+
+      <div class="result">
+        <div class="result-item"><span class="result-label">Sample mean</span><span class="result-value">71.8</span></div>
+        <div class="result-item"><span class="result-label">Sample size</span><span class="result-value">30</span></div>
+        <div class="result-item"><span class="result-label">Z statistic</span><span class="result-value">1.2324</span></div>
+        <div class="result-item"><span class="result-label">p-value</span><span class="result-value">0.2178</span></div>
+      </div>
+
+      <div class="callout green">
+        <strong>Decision:</strong> Because 0.2178 ≥ 0.05, fail to reject H₀. There is not enough evidence that the average score differs from 70.
+      </div>
+
+      <div class="formula">
+        <div class="formula-title">Excel formulas used in the workbook</div>
+        <code>Standard error: =sigma/SQRT(n)
+Z statistic:    =(sample_mean-mu0)/standard_error
+Z critical:     =NORM.S.INV(1-alpha/2)
+Two-tailed p:   =2*(1-NORM.S.DIST(ABS(Z),TRUE))</code>
+      </div>
+
+      <div class="callout purple">
+        <strong>Interpretation:</strong> Z = 1.23 is not far enough from zero to cross the two-tailed 5% rejection boundary (approximately ±1.96).
+      </div>
+    </section>
+
+    <section class="section" id="t-tests">
+      <div class="section-head">
+        <div class="section-num">4</div>
+        <div>
+          <h2>T-tests</h2>
+          <div class="section-subtitle">Compare one mean or two means when population σ is unknown</div>
+        </div>
+      </div>
+
+      <p>Use a T-test when the population standard deviation is unknown and you estimate it from the sample. A T-test uses the Student’s t-distribution, which has heavier tails than the normal distribution.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>When to use</th>
+              <th>Example question</th>
+              <th>Excel T.TEST type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>One-sample T</strong></td>
+              <td>Compare one sample mean with a known target</td>
+              <td>Is the average delivery time different from 30 minutes?</td>
+              <td>Manual calculation + <code>T.DIST.2T</code></td>
+            </tr>
+            <tr>
+              <td><strong>Paired T</strong></td>
+              <td>Same subjects measured twice</td>
+              <td>Did the same students improve after training?</td>
+              <td><code>type = 1</code></td>
+            </tr>
+            <tr>
+              <td><strong>Two-sample T</strong></td>
+              <td>Compare two independent groups</td>
+              <td>Do Batch A and Batch B have different averages?</td>
+              <td><code>type = 2</code> or <code>3</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>One-sample T-test</h3>
+      <div class="formula">
+        <div class="formula-title">Test statistic</div>
+        <code>t = (x̄ − μ₀) / (s / √n)</code>
+        <div class="formula-note">Degrees of freedom: df = n − 1. Excel p-value: <code>=T.DIST.2T(ABS(t), df)</code></div>
+      </div>
+
+      <p>The workbook checks whether the “Before” average differs from 65. The sample mean is 61.83, n = 30, and σ is unknown.</p>
+      <div class="result">
+        <div class="result-item"><span class="result-label">t statistic</span><span class="result-value">−3.1664</span></div>
+        <div class="result-item"><span class="result-label">df</span><span class="result-value">29</span></div>
+        <div class="result-item"><span class="result-label">p-value</span><span class="result-value">0.00362</span></div>
+        <div class="result-item"><span class="result-label">Decision</span><span class="result-value">Reject H₀</span></div>
+      </div>
+
+      <h3>Paired T-test</h3>
+      <p>Use a paired test when each observation in one sample has a matching observation in the other sample. The workbook compares the same 30 students before and after training.</p>
+      <div class="formula">
+        <div class="formula-title">Excel formula</div>
+        <code>=T.TEST(before_range, after_range, 2, 1)</code>
+        <div class="formula-note">The arguments are: arrays, tails, and type. Two tails and type 1 mean a two-tailed paired test.</div>
+      </div>
+
+      <div class="result">
+        <div class="result-item"><span class="result-label">Mean gain</span><span class="result-value">9.9667</span></div>
+        <div class="result-item"><span class="result-label">t statistic</span><span class="result-value">42.0106</span></div>
+        <div class="result-item"><span class="result-label">p-value</span><span class="result-value">≈ 0</span></div>
+        <div class="result-item"><span class="result-label">Decision</span><span class="result-value">Reject H₀</span></div>
+      </div>
+
+      <h3>Two-sample T-test</h3>
+      <p>Use this test to compare the means of two independent groups. The workbook compares the “After” scores of Batch A and Batch B.</p>
+      <div class="formula">
+        <div class="formula-title">Excel formula</div>
+        <code>=T.TEST(batch_A_range, batch_B_range, 2, 2)</code>
+        <div class="formula-note">Type 2 assumes equal variances. Use type 3 for unequal variances when the population variances cannot be assumed equal.</div>
+      </div>
+
+      <div class="result">
+        <div class="result-item"><span class="result-label">Mean A</span><span class="result-value">73.8667</span></div>
+        <div class="result-item"><span class="result-label">Mean B</span><span class="result-value">69.7333</span></div>
+        <div class="result-item"><span class="result-label">p-value</span><span class="result-value">0.05322</span></div>
+        <div class="result-item"><span class="result-label">Decision</span><span class="result-value">Fail to reject</span></div>
+      </div>
+
+      <div class="callout amber">
+        <strong>Boundary case:</strong> The two-sample result is just above α = 0.05. At 5% significance, the workbook does not reject H₀. This is why the decision rule and exact p-value should always be reported.
+      </div>
+    </section>
+
+    <section class="section" id="anova">
+      <div class="section-head">
+        <div class="section-num">5</div>
+        <div>
+          <h2>ANOVA — Analysis of Variance</h2>
+          <div class="section-subtitle">Compare the means of three or more groups</div>
+        </div>
+      </div>
+
+      <p>ANOVA is used when you want to compare <strong>three or more group means</strong> at the same time. It avoids running many separate T-tests, which would increase the chance of a false positive.</p>
+
+      <div class="card-grid">
+        <div class="card blue">
+          <div class="card-label">H₀</div>
+          <div class="card-title">All means are equal</div>
+          <p>Example: satisfaction is the same across four product categories.</p>
+        </div>
+        <div class="card purple">
+          <div class="card-label">H₁</div>
+          <div class="card-title">At least one mean differs</div>
+          <p>ANOVA does not identify which group differs.</p>
+        </div>
+      </div>
+
+      <h3>Run one-way ANOVA in Excel</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Go to <strong>Data → Data Analysis</strong>.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">Select <strong>ANOVA: Single Factor</strong>.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Enter all groups in adjacent columns and set alpha to 0.05.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">Compare the p-value with α. If p &lt; 0.05, reject H₀.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Output</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>F statistic</strong></td>
+              <td>Ratio of variation between groups to variation within groups.</td>
+            </tr>
+            <tr>
+              <td><strong>P-value</strong></td>
+              <td>Probability of the observed F statistic when H₀ is true.</td>
+            </tr>
+            <tr>
+              <td><strong>F critical</strong></td>
+              <td>Critical value used for the rejection decision.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout purple">
+        <strong>After a significant ANOVA:</strong> Use a post-hoc test such as Tukey’s HSD to identify which specific groups differ.
+      </div>
+    </section>
+
+    <section class="section" id="excel-workflow">
+      <div class="section-head">
+        <div class="section-num">6</div>
+        <div>
+          <h2>Excel Workflow & Practice</h2>
+          <div class="section-subtitle">Use the workbook, create the report, and explain the result</div>
+        </div>
+      </div>
+
+      <h3>Workbook guide</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sheet</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Basics</strong></td><td>Definitions, decision rule, test selection, and error types.</td></tr>
+            <tr><td><strong>Data</strong></td><td>30 student records with Before, After, and Gain values.</td></tr>
+            <tr><td><strong>Z Test</strong></td><td>One-sample Z-test with known population σ.</td></tr>
+            <tr><td><strong>One-Sample T</strong></td><td>Compare a sample mean with a target when σ is unknown.</td></tr>
+            <tr><td><strong>Paired T</strong></td><td>Compare before/after measurements from the same students.</td></tr>
+            <tr><td><strong>Two-Sample T</strong></td><td>Compare the independent After averages of two batches.</td></tr>
+            <tr><td><strong>Null Hypothesis Q</strong></td><td>Solved battery-life claim using a one-sample T-test.</td></tr>
+            <tr><td><strong>Practice</strong></td><td>Four exercises for Z, one-sample T, paired T, and two-sample T.</td></tr>
+            <tr><td><strong>Practice Answers</strong></td><td>Teacher copy with formulas and decisions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Hypothesis Test Report deliverable</h3>
+      <p>The README asks learners to create <strong>Hypothesis_Test_Report.xlsx</strong> with three scenarios: Z-test, T-test, and ANOVA.</p>
+      <div class="tag-row">
+        <span class="tag">H₀ stated clearly</span>
+        <span class="tag green">H₁ stated clearly</span>
+        <span class="tag amber">Test statistic</span>
+        <span class="tag purple">p-value</span>
+        <span class="tag">Decision</span>
+        <span class="tag green">Business interpretation</span>
+      </div>
+
+      <h3>Practice exercises</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Use the workbook’s packet-weight data to run a Z-test against a 500 g target with σ = 5 g.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">Use the delivery-time data to run a one-sample T-test against a 30-minute target.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Use the before/after sales data to run a paired T-test.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">Compare Class X and Class Y marks using a two-sample T-test with equal variances.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text">Use ANOVA to compare average satisfaction across four product categories and explain the result.</div>
+      </div>
+
+      <div class="callout blue">
+        <strong>Final reporting checklist:</strong> Write the hypotheses, identify the test, show the statistic and p-value, state the decision, and finish with a plain-language business recommendation.
+      </div>
+    </section>
+
+    <footer class="footer">
+      Inferential Statistics · Excel Reference Guide · Based on the notes, README, practice dataset, and worked workbook in this folder
+    </footer>
+  </main>
+</body>
+</html>
